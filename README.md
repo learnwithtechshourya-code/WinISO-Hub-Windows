@@ -1,53 +1,22 @@
-# 🪟 WinISO Hub
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-**Safe, genuine, untouched Windows ISO downloads made simple.**
+# Run and deploy your AI Studio app
 
-WinISO Hub is a lightweight utility that helps everyday users, PC builders, and IT technicians locate, verify, and download official Windows ISO images without relying on risky third-party mirrors, broken links, or modified builds.
+This contains everything you need to run your app locally.
 
----
+View your app in AI Studio: https://ai.studio/apps/f7bf37bc-3736-429d-9a49-d746ad96f4b2
 
-## ✨ Features
+## Run Locally
 
-- **100% Untouched Official Sources** — Fetches genuine Windows ISO files directly from trusted official endpoints with zero bloatware or tampering.
-- **Version, Edition & Architecture Picker** — Easily select your preferred Windows version, edition, language, and system architecture (`x64`, `x86`, or `ARM64`).
-- **SHA-256 Checksum Verification** — Verify file integrity after downloading to ensure your ISO is complete and uncorrupted.
-- **Clean, Ad-Clutter-Free Interface** — No fake download buttons, pop-ups, or confusing redirects.
-- **Ready for Clean Installs & VMs** — Ideal for creating bootable USB drives (via Rufus or Ventoy), setting up virtual machines, or running system repairs.
+**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
 
----
 
-## 📸 Screenshots
-
-> *Add screenshots of your app interface here to showcase how it works.*
-
-| Home / Version Selection | Download & Hash Verification |
-| :---: | :---: |
-| ![Home Screen](screenshots/home.png) | ![Verification](screenshots/verify.png) |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Windows 10 / Windows 11 *(or specify your supported OS / runtime, e.g., .NET 8, Python 3.11+, Node.js)*
-- Active internet connection
-
-### Installation
-
-1. **Download the latest release:**
-   Go to the [Releases](https://github.com/[your-username]/winiso-hub/releases) page and download the latest executable or installer.
-2. **Run the application:**
-   Launch `WinISOHub.exe` *(update filename if different)*.
-
-#### Or Build from Source
-
-```bash
-# Clone the repository
-git clone [https://github.com/](https://github.com/)[your-username]/winiso-hub.git
-
-# Navigate into the project directory
-cd winiso-hub
-
-# Install dependencies & run (replace with your actual build/run commands)
-[your-install-command]
-[your-run-command]
+1. Open Android Studio
+2. Select **Open** and choose the directory containing this project
+3. Allow Android Studio to fix any incompatibilities as it imports the project.
+4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
+5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
+6. Run the app on an emulator or physical device
+7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
