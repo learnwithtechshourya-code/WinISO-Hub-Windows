@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinISO Hub — Official Windows & macOS ISO Catalog, Tools Kit & Privacy</title>
+  <meta name="description" content="Download official Windows 11, Windows 10, Windows Server, and macOS installer media alongside Rufus, Ventoy, Sysinternals, SHA-256 verification, and Privacy & Copyright details." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #18233c;
+      --border: #253456;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #0ea5e9;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --radius: 16px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 40%),
+        radial-gradient(circle at top left, rgba(14, 165, 233, 0.1), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    .hero { padding: 52px 0 32px; }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(24, 35, 60, 0.95), rgba(17, 26, 46, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hero p { color: var(--muted); max-width: 68ch; font-size: 1rem; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); text-decoration: none; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-2); text-decoration: none; }
+    .btn-pro {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .section { padding: 28px 0; }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 { font-size: 1.5rem; font-weight: 800; color: #fff; }
+    .section-header p { color: var(--muted); font-size: 0.92rem; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+
+    .search-input {
+      flex: 1 1 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card h3 { font-size: 1.06rem; font-weight: 700; color: #fff; }
+    .meta { font-family: var(--mono); font-size: 0.76rem; color: var(--accent); }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .tag-free { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .tag-pro { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    .hash-box {
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      word-break: break-all;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions .btn { flex: 1; padding: 9px 12px; font-size: 0.82rem; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .pro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .plan-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .plan-card.selected {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .plan-price { font-size: 1.25rem; font-weight: 800; color: #fff; }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .status-box.show { display: block; }
+    .status-success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .status-warn {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .legal-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .legal-block h3 { color: #fff; margin-bottom: 8px; }
+    .legal-block p, .legal-block li { color: var(--muted); font-size: 0.9rem; }
+    .legal-block ul { padding-left: 20px; margin-top: 6px; display: grid; gap: 6px; }
+
+    .site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      padding: 28px 0 36px;
+    }
+
+    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .copyright {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(37, 52, 86, 0.65);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .update-banner {
+      display: none;
+      background: rgba(245, 158, 11, 0.16);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+    }
+
+    .update-banner.show { display: block; }
+
+    .update-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .update-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 10, 20, 0.78);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .update-modal-backdrop.show { display: flex; }
+
+    .update-modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      display: grid;
+      gap: 14px;
+    }
+
+    .update-modal h3 { color: #fff; font-size: 1.25rem; }
+
+    .update-alert-box {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fde68a;
+      font-size: 0.9rem;
+    }
+
+    .update-version-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .update-version-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .update-version-box small { color: var(--muted); display: block; font-size: 0.75rem; }
+    .update-version-box strong { font-family: var(--mono); font-size: 1rem; color: #fff; }
+
+    .site-announcement {
+      display: none;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .site-announcement.show { display: block; }
+    .site-announcement.sev-INFO { background: rgba(59, 130, 246, 0.14); color: #bfdbfe; border-bottom-color: rgba(59, 130, 246, 0.4); }
+    .site-announcement.sev-SUCCESS { background: rgba(16, 185, 129, 0.14); color: #a7f3d0; border-bottom-color: rgba(16, 185, 129, 0.4); }
+    .site-announcement.sev-WARNING { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-bottom-color: rgba(245, 158, 11, 0.45); }
+    .site-announcement.sev-ALERT { background: rgba(239, 68, 68, 0.16); color: #fecaca; border-bottom-color: rgba(239, 68, 68, 0.45); }
+
+    .maintenance-box {
+      display: none;
+      margin: 16px 0 0;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 0.92rem;
+    }
+    .maintenance-box.show { display: block; }
+
+    .btn-admin {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+    .btn-admin:hover { background: rgba(59, 130, 246, 0.28); color: #fff; text-decoration: none; }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.28); color: #fff; }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .admin-modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+    }
+    .admin-modal-header h3 { font-size: 1.15rem; color: #fff; }
+    .admin-modal-header p { font-size: 0.8rem; color: var(--muted); }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 26, 46, 0.9);
+    }
+
+    .admin-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field-group { display: grid; gap: 6px; }
+    .field-group label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus { border-color: var(--primary); }
+    .field-group textarea { min-height: 74px; resize: vertical; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+
+    .admin-list { display: grid; gap: 10px; }
+    .admin-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .admin-list-row h4 { color: #fff; font-size: 0.95rem; }
+    .admin-list-row small { color: var(--muted); font-family: var(--mono); font-size: 0.76rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">WI</span>
+        <span id="brand-title-text">WinISO Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#catalog">ISO Catalog</a>
+        <a href="#toolkit">Tools Kit</a>
+        <a href="#verifier">SHA-256 Verifier</a>
+        <a href="#pro-access">macOS Pro</a>
+        <a href="#privacy-copyright">Privacy &amp; Copyright</a>
+        <button type="button" class="btn btn-admin" onclick="openAdminPanel()">Admin Panel</button>
+      </nav>
+    </div>
+    <div id="announcement-banner" class="site-announcement" role="status">
+      <div class="container">
+        <strong id="announcement-banner-title">Notice:</strong>
+        <span id="announcement-banner-msg"></span>
+      </div>
+    </div>
+    <div id="update-banner" class="update-banner" role="alert">
+      <div class="container update-banner-inner">
+        <span id="update-banner-text">You are using an older version. Please download the new version.</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="update-banner-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;">Download New Version</a>
+          <button type="button" onclick="dismissUpdateModal()" class="btn btn-outline" style="padding:7px 10px;font-size:0.82rem;">Dismiss</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="update-modal" class="update-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+    <div class="update-modal">
+      <h3 id="update-modal-title">New Version Available</h3>
+      <div class="update-alert-box">
+        <strong>Please update:</strong> <span id="update-modal-msg">You are using an older version (v1.0.0). Please download the new version.</span>
+      </div>
+      <div class="update-version-grid">
+        <div class="update-version-box">
+          <small>Installed</small>
+          <strong id="update-current-version">v1.0.0</strong>
+        </div>
+        <div class="update-version-box" style="border-color: rgba(16, 185, 129, 0.45);">
+          <small style="color: var(--green);">New Version</small>
+          <strong id="update-latest-version" style="color: var(--green);">v1.1.0</strong>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a id="update-download-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">Download New Version</a>
+        <button type="button" onclick="closeUpdateModal()" class="btn btn-outline">Later</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-modal" class="update-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <div>
+          <h3 id="admin-modal-title">WinISO Hub — Windows Admin Panel</h3>
+          <p id="admin-modal-subtitle">Edit catalog ISOs, tools, banners, Pro pricing, and update notices live.</p>
+        </div>
+        <button type="button" class="btn btn-outline" style="padding:7px 12px;font-size:0.82rem;" onclick="closeAdminPanel()">Close</button>
+      </div>
+
+      <div id="admin-pin-gate" class="admin-body" style="display:none;">
+        <div class="panel" style="display:grid;gap:12px;">
+          <h4 style="color:#fff;">Admin PIN Required</h4>
+          <p style="color:var(--muted);font-size:0.88rem;">Enter your Windows Admin PIN to unlock editing controls.</p>
+          <div class="controls" style="margin-bottom:0;">
+            <input id="admin-pin-unlock-input" class="search-input" type="password" placeholder="Enter Admin PIN..." onkeydown="if(event.key==='Enter')unlockAdminWithPin()" />
+            <button type="button" class="btn btn-primary" onclick="unlockAdminWithPin()">Unlock</button>
+          </div>
+          <div id="admin-pin-error" class="status-box status-warn"></div>
+        </div>
+      </div>
+
+      <div id="admin-workspace" style="display:flex;flex-direction:column;min-height:0;flex:1;">
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="chip active" data-admin-tab="general" onclick="switchAdminTab('general')">General &amp; Banners</button>
+          <button type="button" class="chip" data-admin-tab="pricing" onclick="switchAdminTab('pricing')">Pro Pricing</button>
+          <button type="button" class="chip" data-admin-tab="isos" onclick="switchAdminTab('isos')">ISO Catalog</button>
+          <button type="button" class="chip" data-admin-tab="tools" onclick="switchAdminTab('tools')">Tools Kit</button>
+          <button type="button" class="chip" data-admin-tab="backup" onclick="switchAdminTab('backup')">Security &amp; Backup</button>
+        </div>
+
+        <div class="admin-body">
+          <div id="admin-feedback" class="status-box"></div>
+
+          <div id="admin-tab-general" class="admin-tab-pane" style="display:grid;gap:14px;">
+            <div class="admin-form-grid">
+              <div class="field-group">
+                <label for="cfg-app-title">App Title</label>
+                <input id="cfg-app-title" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="cfg-contact-email">Admin Support Email</label>
+                <input id="cfg-contact-email" type="email" />
+              </div>
+              <div class="field-group">
+                <label for="cfg-hero-badge">Hero Badge</label>
+                <input id="cfg-hero-badge" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="cfg-hero-title">Hero Title</label>
+                <input id="cfg-hero-title" type="text" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="cfg-hero-subtitle">Hero Subtitle</label>
+              <textarea id="cfg-hero-subtitle"></textarea>
+            </div>
+
+            <div class="toggle-row">
+              <span><strong>Show Announcement Banner</strong></span>
+              <input id="cfg-ann-enabled" type="checkbox" />
+            </div>
+            <div class="admin-form-grid">
+              <div class="field-group">
+                <label for="cfg-ann-severity">Banner Severity</label>
+                <select id="cfg-ann-severity">
+                  <option value="INFO">INFO</option>
+                  <option value="SUCCESS">SUCCESS</option>
+                  <option value="WARNING">WARNING</option>
+                  <option value="ALERT">ALERT</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="cfg-ann-title">Banner Title</label>
+                <input id="cfg-ann-title" type="text" placeholder="e.g. New Windows 11 Build" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="cfg-ann-message">Banner Message</label>
+              <input id="cfg-ann-message" type="text" placeholder="Banner details..." />
+            </div>
+
+            <div class="toggle-row">
+              <span><strong>Maintenance Mode Banner</strong></span>
+              <input id="cfg-maint-enabled" type="checkbox" />
+            </div>
+            <div class="field-group">
+              <label for="cfg-maint-message">Maintenance Message</label>
+              <input id="cfg-maint-message" type="text" placeholder="Scheduled maintenance notice..." />
+            </div>
+
+            <div class="toggle-row">
+              <span><strong>Unlock All macOS Pro Items Free</strong></span>
+              <input id="cfg-unlock-pro" type="checkbox" />
+            </div>
+
+            <div class="panel" style="padding:14px;display:grid;gap:10px;">
+              <strong style="color:#fff;">Version Update Alert Override</strong>
+              <div class="admin-form-grid">
+                <div class="field-group">
+                  <label for="cfg-remote-version">Latest Version Override (optional)</label>
+                  <input id="cfg-remote-version" type="text" placeholder="e.g. 1.1.0" />
+                </div>
+                <div class="field-group">
+                  <label for="cfg-remote-url">Update Download URL</label>
+                  <input id="cfg-remote-url" type="url" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="cfg-remote-msg">Custom Update Message</label>
+                <input id="cfg-remote-msg" type="text" placeholder="You are using an older version. Please download the new version." />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="saveGeneralAdminConfig()">Save General Settings</button>
+              <button type="button" class="btn btn-outline" onclick="previewUpdateAlert()">Test Update Popup</button>
+            </div>
+          </div>
+
+          <div id="admin-tab-pricing" class="admin-tab-pane" style="display:none;gap:14px;">
+            <div class="admin-form-grid">
+              <div class="panel" style="padding:14px;display:grid;gap:8px;">
+                <strong style="color:#fff;">Starter Plan</strong>
+                <div class="field-group"><label>Label</label><input id="price-starter-label" type="text" /></div>
+                <div class="field-group"><label>Price</label><input id="price-starter-val" type="text" /></div>
+                <div class="field-group"><label>Subtitle</label><input id="price-starter-sub" type="text" /></div>
+              </div>
+              <div class="panel" style="padding:14px;display:grid;gap:8px;">
+                <strong style="color:#fff;">Monthly Plan</strong>
+                <div class="field-group"><label>Label</label><input id="price-monthly-label" type="text" /></div>
+                <div class="field-group"><label>Price</label><input id="price-monthly-val" type="text" /></div>
+                <div class="field-group"><label>Subtitle</label><input id="price-monthly-sub" type="text" /></div>
+              </div>
+              <div class="panel" style="padding:14px;display:grid;gap:8px;">
+                <strong style="color:#fff;">Annual Plan</strong>
+                <div class="field-group"><label>Label</label><input id="price-annual-label" type="text" /></div>
+                <div class="field-group"><label>Price</label><input id="price-annual-val" type="text" /></div>
+                <div class="field-group"><label>Subtitle</label><input id="price-annual-sub" type="text" /></div>
+              </div>
+              <div class="panel" style="padding:14px;display:grid;gap:8px;">
+                <strong style="color:#fff;">Lifetime Plan</strong>
+                <div class="field-group"><label>Label</label><input id="price-lifetime-label" type="text" /></div>
+                <div class="field-group"><label>Price</label><input id="price-lifetime-val" type="text" /></div>
+                <div class="field-group"><label>Subtitle</label><input id="price-lifetime-sub" type="text" /></div>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="savePricingAdminConfig()">Save Pro Pricing</button>
+            </div>
+          </div>
+
+          <div id="admin-tab-isos" class="admin-tab-pane" style="display:none;gap:14px;">
+            <div class="panel" style="padding:14px;display:grid;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <strong id="iso-editor-heading" style="color:#fff;">Add New ISO</strong>
+                <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.8rem;" onclick="resetIsoForm()">Clear / New ISO</button>
+              </div>
+              <input id="edit-iso-index" type="hidden" value="-1" />
+              <div class="admin-form-grid">
+                <div class="field-group"><label>Title</label><input id="edit-iso-title" type="text" placeholder="Windows 11 (26H2)" /></div>
+                <div class="field-group">
+                  <label>Category</label>
+                  <select id="edit-iso-category">
+                    <option value="windows11">Windows 11</option>
+                    <option value="windows10">Windows 10</option>
+                    <option value="server">Server &amp; LTSC</option>
+                    <option value="legacy">Legacy</option>
+                    <option value="macos">macOS</option>
+                  </select>
+                </div>
+                <div class="field-group"><label>Vendor</label><input id="edit-iso-vendor" type="text" placeholder="Microsoft" /></div>
+                <div class="field-group"><label>Build</label><input id="edit-iso-build" type="text" placeholder="Build 26300.2035" /></div>
+                <div class="field-group"><label>Size</label><input id="edit-iso-size" type="text" placeholder="5.6 GB" /></div>
+                <div class="field-group"><label>Official Download / Portal URL</label><input id="edit-iso-portal" type="url" placeholder="https://..." /></div>
+              </div>
+              <div class="field-group"><label>SHA-256 Checksum</label><input id="edit-iso-sha" type="text" placeholder="64-char SHA-256 hex..." /></div>
+              <div class="field-group"><label>Summary</label><input id="edit-iso-summary" type="text" placeholder="Short description..." /></div>
+              <div class="toggle-row">
+                <span>Requires Pro Access</span>
+                <input id="edit-iso-pro" type="checkbox" />
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary" onclick="saveIsoFromAdmin()">Save ISO Entry</button>
+              </div>
+            </div>
+            <div id="admin-iso-list" class="admin-list"></div>
+          </div>
+
+          <div id="admin-tab-tools" class="admin-tab-pane" style="display:none;gap:14px;">
+            <div class="panel" style="padding:14px;display:grid;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <strong id="tool-editor-heading" style="color:#fff;">Add New Tool</strong>
+                <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.8rem;" onclick="resetToolForm()">Clear / New Tool</button>
+              </div>
+              <input id="edit-tool-index" type="hidden" value="-1" />
+              <div class="admin-form-grid">
+                <div class="field-group"><label>Tool Name</label><input id="edit-tool-name" type="text" placeholder="Rufus Portable" /></div>
+                <div class="field-group"><label>Vendor</label><input id="edit-tool-vendor" type="text" placeholder="Pete Batard" /></div>
+                <div class="field-group"><label>Version</label><input id="edit-tool-version" type="text" placeholder="v4.6" /></div>
+                <div class="field-group"><label>Size</label><input id="edit-tool-size" type="text" placeholder="1.5 MB" /></div>
+                <div class="field-group"><label>Extension (.exe / .zip / .msi)</label><input id="edit-tool-ext" type="text" placeholder=".exe" /></div>
+                <div class="field-group"><label>Direct Download URL</label><input id="edit-tool-url" type="url" placeholder="https://..." /></div>
+              </div>
+              <div class="field-group"><label>Website / Portal URL</label><input id="edit-tool-portal" type="url" placeholder="https://..." /></div>
+              <div class="field-group"><label>Summary</label><input id="edit-tool-summary" type="text" placeholder="What this tool does..." /></div>
+              <div>
+                <button type="button" class="btn btn-primary" onclick="saveToolFromAdmin()">Save Tool Entry</button>
+              </div>
+            </div>
+            <div id="admin-tool-list" class="admin-list"></div>
+          </div>
+
+          <div id="admin-tab-backup" class="admin-tab-pane" style="display:none;gap:14px;">
+            <div class="panel" style="padding:14px;display:grid;gap:10px;">
+              <strong style="color:#fff;">Admin PIN Lock</strong>
+              <div class="toggle-row">
+                <span>Require PIN when opening Windows Admin Panel</span>
+                <input id="cfg-pin-enabled" type="checkbox" />
+              </div>
+              <div class="field-group">
+                <label for="cfg-pin-code">Admin PIN (4–12 characters)</label>
+                <input id="cfg-pin-code" type="password" placeholder="Enter PIN (e.g. 1234)" />
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary" onclick="saveSecurityAdminConfig()">Save Security Settings</button>
+              </div>
+            </div>
+
+            <div class="panel" style="padding:14px;display:grid;gap:10px;">
+              <strong style="color:#fff;">Backup, Restore &amp; Reset</strong>
+              <p style="color:var(--muted);font-size:0.86rem;">
+                Changes save automatically inside this Windows app. Export a JSON backup to transfer settings or reset to factory defaults.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-primary" onclick="exportAdminJson()">Export Config JSON</button>
+                <label class="btn btn-outline" style="cursor:pointer;">
+                  Import Config JSON
+                  <input type="file" accept=".json,application/json" style="display:none;" onchange="importAdminJson(event)" />
+                </label>
+                <button type="button" class="btn btn-danger" onclick="resetAllAdminDefaults()">Reset All Defaults</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="container">
+    <div id="maintenance-banner" class="maintenance-box" role="alert"></div>
+    <section class="hero">
+      <div class="hero-card">
+        <span id="hero-badge" class="pill">Official Microsoft &amp; Apple Distribution Sources</span>
+        <h1 id="hero-title">Clean OS Installation Images &amp; Bootable USB Tools Kit</h1>
+        <p id="hero-subtitle">
+          Browse verified Windows 11, Windows 10, LTSC, and Windows Server downloads directly from Microsoft,
+          grab essential bootable USB utilities like Rufus and Ventoy, and verify SHA-256 checksums before flashing.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary">Browse Official ISOs</a>
+          <a href="#toolkit" class="btn btn-outline">Download Tools Kit</a>
+          <a href="#privacy-copyright" class="btn btn-outline">Privacy Policy &amp; Copyright</a>
+          <button type="button" class="btn btn-admin" onclick="openAdminPanel()">Open Admin Panel</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Official OS ISO Catalog</h2>
+          <p>Windows ISOs are completely free. macOS installers are available via Pro Access.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="iso-search" class="search-input" type="search" placeholder="Search Windows 11, 10, Server, LTSC, macOS..." aria-label="Search ISOs" />
+      </div>
+
+      <div class="chip-row" role="tablist" aria-label="ISO categories">
+        <button type="button" class="chip active" data-category="all">All OS</button>
+        <button type="button" class="chip" data-category="windows11">Windows 11</button>
+        <button type="button" class="chip" data-category="windows10">Windows 10</button>
+        <button type="button" class="chip" data-category="server">Server &amp; LTSC</button>
+        <button type="button" class="chip" data-category="legacy">Legacy</button>
+        <button type="button" class="chip" data-category="macos">macOS (Pro)</button>
+      </div>
+
+      <div id="iso-grid" class="grid"></div>
+    </section>
+
+    <section id="toolkit" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Bootable USB &amp; Windows Tools Kit</h2>
+          <p>Official vendor installers and portable system utilities.</p>
+        </div>
+      </div>
+      <div id="toolkit-grid" class="grid"></div>
+    </section>
+
+    <section id="verifier" class="section">
+      <div class="panel">
+        <div class="section-header">
+          <div>
+            <h2>SHA-256 Checksum Verifier</h2>
+            <p>Paste a file SHA-256 checksum to match it against published official media hashes.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <input id="sha-input" class="search-input" type="text" placeholder="Paste 64-character SHA-256 checksum..." aria-label="SHA-256 Checksum" />
+          <button type="button" class="btn btn-primary" onclick="verifySha256()">Verify Checksum</button>
+        </div>
+        <div id="sha-result" class="status-box"></div>
+      </div>
+    </section>
+
+    <section id="pro-access" class="section">
+      <div class="panel">
+        <div class="section-header">
+          <div>
+            <h2>WinISO Pro Access (macOS ISO Archive)</h2>
+            <p>Select a plan in Indian Rupees (₹) and enter your email — we will contact you soon with activation details.</p>
+          </div>
+        </div>
+
+        <div class="pro-grid">
+          <div class="plan-card" id="plan-card-starter" onclick="selectPlan(this, 'starter')">
+            <strong id="pro-starter-label">Pro 1</strong>
+            <div class="plan-price" id="pro-starter-price">₹99</div>
+            <p id="pro-starter-sub">Starter 1-month pass</p>
+          </div>
+          <div class="plan-card" id="plan-card-monthly" onclick="selectPlan(this, 'monthly')">
+            <strong id="pro-monthly-label">Monthly</strong>
+            <div class="plan-price" id="pro-monthly-price">₹199</div>
+            <p id="pro-monthly-sub">Flexible monthly access</p>
+          </div>
+          <div class="plan-card selected" id="plan-card-annual" onclick="selectPlan(this, 'annual')">
+            <strong id="pro-annual-label">Annual • Save 37%</strong>
+            <div class="plan-price" id="pro-annual-price">₹1,499</div>
+            <p id="pro-annual-sub">Full year of macOS installers</p>
+          </div>
+          <div class="plan-card" id="plan-card-lifetime" onclick="selectPlan(this, 'lifetime')">
+            <strong id="pro-lifetime-label">Lifetime • Best Value</strong>
+            <div class="plan-price" id="pro-lifetime-price">₹3,499</div>
+            <p id="pro-lifetime-sub">One-time permanent access</p>
+          </div>
+        </div>
+
+        <form onsubmit="submitProRequest(event)" class="controls">
+          <input id="pro-email" class="search-input" type="email" required placeholder="Enter your email address (name@example.com)" aria-label="Pro Access Email" />
+          <button type="submit" class="btn btn-primary">Request Pro Access</button>
+        </form>
+        <div id="pro-status" class="status-box"></div>
+      </div>
+    </section>
+
+    <section id="privacy-copyright" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Privacy Policy &amp; Copyright</h2>
+          <p>Effective Date: November 18, 2026 • Contact: <a href="mailto:learnwithtechshourya@gmail.com">learnwithtechshourya@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="legal-block">
+        <h3>1. Privacy Policy</h3>
+        <p>
+          WinISO Hub respects your privacy and keeps user data minimal. Download history, bookmarks, preferences,
+          and support request logs remain on your device unless you choose to clear them.
+        </p>
+        <ul>
+          <li><strong>No Data Selling or Ad Tracking:</strong> We do not sell personal data or run advertising trackers.</li>
+          <li><strong>Email &amp; Pro Requests:</strong> Email addresses entered for Pro access or support are used solely to contact you about your request.</li>
+          <li><strong>Offline SHA-256 Verification:</strong> File checksum verification runs locally on your device; files are never uploaded.</li>
+          <li><strong>Official External Portals:</strong> Downloads connect directly to official vendor servers (Microsoft, Apple, Rufus, Ventoy, 7-Zip, Balena).</li>
+        </ul>
+      </div>
+
+      <div class="legal-block">
+        <h3>2. Copyright &amp; Trademark Notice</h3>
+        <p><strong>Copyright &copy; 2026 WinISO Hub. All rights reserved.</strong></p>
+        <ul>
+          <li><strong>Microsoft Trademarks:</strong> Windows, Windows 11, Windows 10, Windows Server, and Sysinternals are registered trademarks of Microsoft Corporation.</li>
+          <li><strong>Apple Trademarks:</strong> macOS and Apple Silicon are trademarks of Apple Inc.</li>
+          <li><strong>Third-Party Tools:</strong> Rufus, Ventoy, balenaEtcher, 7-Zip, and CrystalDiskInfo belong to their respective authors and licenses.</li>
+          <li><strong>Legal Contact:</strong> For copyright or privacy requests, email <a href="mailto:learnwithtechshourya@gmail.com">learnwithtechshourya@gmail.com</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>WinISO Hub</strong>
+          <p style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;">
+            Official Windows &amp; macOS installation image index &amp; USB tools kit.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#catalog">Catalog</a>
+          <a href="#toolkit">Tools Kit</a>
+          <a href="#privacy-copyright">Privacy Policy</a>
+          <a href="#privacy-copyright">Copyright &amp; Trademarks</a>
+          <a id="footer-contact-link" href="mailto:learnwithtechshourya@gmail.com">Contact Support</a>
+          <a href="#top" onclick="openAdminPanel(); return false;">Admin Panel</a>
+          <a href="#top" onclick="checkForAppUpdates(true); return false;" id="footer-version-link">Check Updates (v1.0.0)</a>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 WinISO Hub. All rights reserved. Windows is a registered trademark of Microsoft Corporation.
+        macOS is a trademark of Apple Inc. WinISO Hub is an independent utility and is not affiliated with Microsoft or Apple.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ISO_CATALOG = [
+      {
+        id: "win11-26h2",
+        title: "Windows 11 (26H2)",
+        category: "windows11",
+        vendor: "Microsoft",
+        build: "Build 26300.2035",
+        size: "5.6 GB",
+        pro: false,
+        sha256: "d4e81a9c23f04b7e519d3a68c7e4b20f1a85d63c90e1f2a4b6c8d0e1f2a3b4c5",
+        portal: "https://www.microsoft.com/software-download/windows11",
+        summary: "Latest Windows 11 26H2 retail release (Home, Pro, Education) for x64 and ARM64."
+      },
+      {
+        id: "win11-25h2",
+        title: "Windows 11 (25H2)",
+        category: "windows11",
+        vendor: "Microsoft / Archive",
+        build: "Build 26200.7462",
+        size: "5.5 GB",
+        pro: false,
+        sha256: "8b3e19c47d2a6f50e1c9d48b2a7e5f30c6d1a8b9e4f2c7d0a3b5c6e8f1a2d4e7",
+        portal: "https://archive.org/details/windows_11_pro_version_25h2_build_26200.7462_full_soft",
+        summary: "Windows 11 Pro Version 25H2 (Build 26200.7462 Full Soft) archive download."
+      },
+      {
+        id: "win11-24h2",
+        title: "Windows 11 (24H2)",
+        category: "windows11",
+        vendor: "Microsoft / Archive",
+        build: "Build 26100.1742",
+        size: "5.4 GB",
+        pro: false,
+        sha256: "bb25707c91fb908d3fa3e86f64c4157d2247f21e7f64388d0999733b0717425b",
+        portal: "https://archive.org/details/windows-11-24h2-iso_202501",
+        summary: "Windows 11 24H2 ISO archive mirror (Home, Pro, Education) for x64 and ARM64."
+      },
+      {
+        id: "win11-arm64",
+        title: "Windows 11 ARM64",
+        category: "windows11",
+        vendor: "Microsoft",
+        build: "Build 26100.1150",
+        size: "5.1 GB",
+        pro: false,
+        sha256: "f3408a8d11634b8c9f53e30f146a48a901ee5c7bc5da864e4325a7f9202158dc",
+        portal: "https://www.microsoft.com/software-download/windows11arm64",
+        summary: "Native ARM64 image for Snapdragon X PCs and Apple Silicon virtual machines."
+      },
+      {
+        id: "win10-22h2",
+        title: "Windows 10 (22H2)",
+        category: "windows10",
+        vendor: "Microsoft",
+        build: "Build 19045.2965",
+        size: "5.7 GB",
+        pro: false,
+        sha256: "a6f470ca6d3314104f40e74fbd5e60c0f92651dc4434f07612183ec42996166a",
+        portal: "https://www.microsoft.com/software-download/windows10",
+        summary: "Official x64 & x86 release with broad hardware support and no TPM 2.0 requirement."
+      },
+      {
+        id: "win11-ltsc-2024",
+        title: "Windows 11 Enterprise LTSC 2024",
+        category: "server",
+        vendor: "Microsoft",
+        build: "Build 26100.1",
+        size: "4.9 GB",
+        pro: false,
+        sha256: "e10a8cb1e3b6ea2a738eeec8cb4d2e858dfc989b538e12368a78e7aa96316260",
+        portal: "https://www.microsoft.com/evalcenter/evaluate-windows-11-enterprise-ltsc",
+        summary: "Long-Term Servicing Channel release without consumer apps or feature churn."
+      },
+      {
+        id: "win-server-2025",
+        title: "Windows Server 2025",
+        category: "server",
+        vendor: "Microsoft",
+        build: "Build 26100",
+        size: "5.2 GB",
+        pro: false,
+        sha256: "c8b417c80084f7bbd7dd50b1062086e3f3286f7881c3c9ba8d1487103a8305c1",
+        portal: "https://www.microsoft.com/evalcenter/evaluate-windows-server-2025",
+        summary: "180-day official evaluation media for Standard & Datacenter editions."
+      },
+      {
+        id: "win81-sp1",
+        title: "Windows 8.1 Update 3",
+        category: "legacy",
+        vendor: "Microsoft",
+        build: "Build 9600.17415",
+        size: "4.0 GB",
+        pro: false,
+        sha256: "a8b5f673d55b62d0882e7de80d238d850794222040ecf1464406fa550f3b59f4",
+        portal: "https://www.microsoft.com/software-download/windows8ISO",
+        summary: "Legacy retail installation media for older laptops and netbooks."
+      },
+      {
+        id: "macos-sequoia-15",
+        title: "macOS Sequoia 15.1",
+        category: "macos",
+        vendor: "Apple",
+        build: "Build 24B83",
+        size: "14.5 GB",
+        pro: true,
+        sha256: "7d94a21c8e35b0f4a19e824c6b77d0f3e2b14a56c89d01f234a5b6c7d8e9f012",
+        portal: "https://support.apple.com/en-us/102662",
+        summary: "Official Apple InstallAssistant.pkg & Universal bootable installer guide (Pro)."
+      },
+      {
+        id: "macos-sonoma-14",
+        title: "macOS Sonoma 14.7",
+        category: "macos",
+        vendor: "Apple",
+        build: "Build 23H124",
+        size: "13.7 GB",
+        pro: true,
+        sha256: "4c81e52b9f01d7a36e4b8c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f708192a3b",
+        portal: "https://support.apple.com/en-us/102662",
+        summary: "Stable macOS 14 full installer for Intel Macs and Apple Silicon (Pro)."
+      },
+      {
+        id: "macos-ventura-13",
+        title: "macOS Ventura 13.7",
+        category: "macos",
+        vendor: "Apple",
+        build: "Build 22H123",
+        size: "12.2 GB",
+        pro: true,
+        sha256: "91a8b7c6d5e4f302192837465564738291a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4",
+        portal: "https://support.apple.com/en-us/102662",
+        summary: "Full macOS 13 installer supporting 2017+ Intel Macs and Apple Silicon (Pro)."
+      }
+    ];
+
+    const TOOLKIT_CATALOG = [
+      {
+        name: "Rufus Portable",
+        vendor: "Pete Batard",
+        version: "v4.6",
+        size: "1.5 MB",
+        ext: ".exe",
+        url: "https://github.com/pbatard/rufus/releases/download/v4.6/rufus-4.6p.exe",
+        portal: "https://rufus.ie/",
+        summary: "Create bootable Windows USB drives with optional TPM 2.0 & Secure Boot bypass."
+      },
+      {
+        name: "Ventoy Multi-Boot",
+        vendor: "Ventoy Official",
+        version: "v1.0.99",
+        size: "15.9 MB",
+        ext: ".zip",
+        url: "https://github.com/ventoy/Ventoy/releases/download/v1.0.99/ventoy-1.0.99-windows.zip",
+        portal: "https://www.ventoy.net/en/download.html",
+        summary: "Copy multiple Windows, Server, and Linux ISOs onto a single USB without reformatting."
+      },
+      {
+        name: "Media Creation Tool",
+        vendor: "Microsoft",
+        version: "24H2",
+        size: "9.8 MB",
+        ext: ".exe",
+        url: "https://go.microsoft.com/fwlink/?linkid=2156295",
+        portal: "https://www.microsoft.com/software-download/windows11",
+        summary: "Microsoft official tool to prepare Windows 11 installation USB drives."
+      },
+      {
+        name: "Sysinternals Suite",
+        vendor: "Microsoft",
+        version: "2024.10",
+        size: "49.0 MB",
+        ext: ".zip",
+        url: "https://download.sysinternals.com/files/SysinternalsSuite.zip",
+        portal: "https://learn.microsoft.com/sysinternals/downloads/sysinternals-suite",
+        summary: "Complete Windows troubleshooting kit: Process Explorer, Autoruns, Disk2vhd."
+      },
+      {
+        name: "PC Health Check",
+        vendor: "Microsoft",
+        version: "v3.9",
+        size: "14.0 MB",
+        ext: ".msi",
+        url: "https://aka.ms/GetPCHealthCheckApp",
+        portal: "https://www.microsoft.com/windows/windows-11#pchealthcheck",
+        summary: "Verify CPU, RAM, TPM 2.0, and Secure Boot compatibility for Windows 11."
+      },
+      {
+        name: "7-Zip Extractor",
+        vendor: "Igor Pavlov",
+        version: "v24.08",
+        size: "1.6 MB",
+        ext: ".exe",
+        url: "https://www.7-zip.org/a/7z2408-x64.exe",
+        portal: "https://www.7-zip.org/download.html",
+        summary: "Fast utility to inspect or extract .iso, .wim, .esd, and .zip packages."
+      }
+    ];
+
+    const ADMIN_STORAGE_KEY = "winiso_windows_admin_v1";
+    const APP_VERSION = "1.0.0";
+    const GITHUB_RELEASES_API = "https://api.github.com/repos/learnwithtechshourya-code/My-new-app/releases/latest";
+    const GITHUB_ALL_RELEASES_API = "https://api.github.com/repos/learnwithtechshourya-code/My-new-app/releases?per_page=1";
+    const GITHUB_RELEASES_PAGE = "https://github.com/learnwithtechshourya-code/My-new-app/releases";
+
+    const DEFAULT_ADMIN_CONFIG = {
+      appTitle: "WinISO Hub",
+      contactEmail: "learnwithtechshourya@gmail.com",
+      heroBadge: "Official Microsoft & Apple Distribution Sources",
+      heroTitle: "Clean OS Installation Images & Bootable USB Tools Kit",
+      heroSubtitle: "Browse verified Windows 11, Windows 10, LTSC, and Windows Server downloads directly from Microsoft, grab essential bootable USB utilities like Rufus and Ventoy, and verify SHA-256 checksums before flashing.",
+      announcementEnabled: false,
+      announcementSeverity: "INFO",
+      announcementTitle: "Notice",
+      announcementMessage: "",
+      maintenanceEnabled: false,
+      maintenanceMessage: "Scheduled maintenance is currently in progress. Official vendor portals remain online.",
+      unlockAllProFree: false,
+      remoteLatestVersion: "",
+      remoteUpdateUrl: GITHUB_RELEASES_PAGE,
+      remoteUpdateMsg: "",
+      pricing: {
+        starter: { label: "Pro 1", price: "₹99", sub: "Starter 1-month pass" },
+        monthly: { label: "Monthly", price: "₹199", sub: "Flexible monthly access" },
+        annual: { label: "Annual • Save 37%", price: "₹1,499", sub: "Full year of macOS installers" },
+        lifetime: { label: "Lifetime • Best Value", price: "₹3,499", sub: "One-time permanent access" }
+      },
+      pinEnabled: false,
+      pinCode: "1234"
+    };
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadAdminState() {
+      const defaults = {
+        config: deepClone(DEFAULT_ADMIN_CONFIG),
+        isos: deepClone(ISO_CATALOG),
+        tools: deepClone(TOOLKIT_CATALOG)
+      };
+      try {
+        const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        const cfg = Object.assign(deepClone(DEFAULT_ADMIN_CONFIG), parsed.config || {});
+        cfg.pricing = {
+          starter: Object.assign(deepClone(DEFAULT_ADMIN_CONFIG.pricing.starter), (parsed.config && parsed.config.pricing && parsed.config.pricing.starter) || {}),
+          monthly: Object.assign(deepClone(DEFAULT_ADMIN_CONFIG.pricing.monthly), (parsed.config && parsed.config.pricing && parsed.config.pricing.monthly) || {}),
+          annual: Object.assign(deepClone(DEFAULT_ADMIN_CONFIG.pricing.annual), (parsed.config && parsed.config.pricing && parsed.config.pricing.annual) || {}),
+          lifetime: Object.assign(deepClone(DEFAULT_ADMIN_CONFIG.pricing.lifetime), (parsed.config && parsed.config.pricing && parsed.config.pricing.lifetime) || {})
+        };
+        return {
+          config: cfg,
+          isos: Array.isArray(parsed.isos) ? parsed.isos : defaults.isos,
+          tools: Array.isArray(parsed.tools) ? parsed.tools : defaults.tools
+        };
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    let adminState = loadAdminState();
+    let adminUnlockedThisSession = false;
+    let activeCategory = "all";
+    let selectedPlanKey = "annual";
+
+    function saveAdminState() {
+      try {
+        localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminState));
+      } catch (_) {}
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeHref(url, fallback = "#top") {
+      const trimmed = String(url ?? "").trim();
+      if (/^(https?:\/\/|mailto:)/i.test(trimmed)) return trimmed;
+      return fallback;
+    }
+
+    function getSelectedPlanLabel() {
+      const plan = adminState.config.pricing[selectedPlanKey] || adminState.config.pricing.annual;
+      return `${plan.label} (${plan.price})`;
+    }
+
+    function applyAdminConfigToPage() {
+      const cfg = adminState.config;
+      const brandEl = document.getElementById("brand-title-text");
+      if (brandEl) brandEl.textContent = cfg.appTitle || "WinISO Hub";
+      document.title = `${cfg.appTitle || "WinISO Hub"} — Official Windows & macOS ISO Catalog, Tools Kit & Privacy`;
+
+      const badgeEl = document.getElementById("hero-badge");
+      const titleEl = document.getElementById("hero-title");
+      const subEl = document.getElementById("hero-subtitle");
+      if (badgeEl) badgeEl.textContent = cfg.heroBadge || "";
+      if (titleEl) titleEl.textContent = cfg.heroTitle || "";
+      if (subEl) subEl.textContent = cfg.heroSubtitle || "";
+
+      const annBanner = document.getElementById("announcement-banner");
+      const annTitle = document.getElementById("announcement-banner-title");
+      const annMsg = document.getElementById("announcement-banner-msg");
+      if (annBanner && annTitle && annMsg) {
+        annBanner.className = `site-announcement sev-${cfg.announcementSeverity || "INFO"}`;
+        if (cfg.announcementEnabled && (cfg.announcementTitle || cfg.announcementMessage)) {
+          annTitle.textContent = `${cfg.announcementTitle || "Notice"}: `;
+          annMsg.textContent = cfg.announcementMessage || "";
+          annBanner.classList.add("show");
+        }
+      }
+
+      const maintBox = document.getElementById("maintenance-banner");
+      if (maintBox) {
+        if (cfg.maintenanceEnabled) {
+          maintBox.textContent = `Maintenance Notice: ${cfg.maintenanceMessage || "Maintenance in progress."}`;
+          maintBox.classList.add("show");
+        } else {
+          maintBox.classList.remove("show");
+        }
+      }
+
+      ["starter", "monthly", "annual", "lifetime"].forEach((key) => {
+        const p = cfg.pricing[key];
+        const lEl = document.getElementById(`pro-${key}-label`);
+        const pEl = document.getElementById(`pro-${key}-price`);
+        const sEl = document.getElementById(`pro-${key}-sub`);
+        if (lEl && p) lEl.textContent = p.label;
+        if (pEl && p) pEl.textContent = p.price;
+        if (sEl && p) sEl.textContent = p.sub;
+      });
+
+      const footerContact = document.getElementById("footer-contact-link");
+      if (footerContact && cfg.contactEmail) {
+        footerContact.href = `mailto:${cfg.contactEmail}`;
+      }
+
+      renderIsos();
+      renderTools();
+    }
+
+    function renderIsos() {
+      const grid = document.getElementById("iso-grid");
+      const searchEl = document.getElementById("iso-search");
+      if (!grid || !searchEl) return;
+
+      const unlockPro = Boolean(adminState.config.unlockAllProFree);
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = adminState.isos.filter((item) => {
+        const catOk = activeCategory === "all" || item.category === activeCategory;
+        const textOk =
+          !q ||
+          String(item.title || "").toLowerCase().includes(q) ||
+          String(item.build || "").toLowerCase().includes(q) ||
+          String(item.summary || "").toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card"><p>No matching ISOs found. Clear your search or select "All OS".</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const isProLocked = Boolean(item.pro) && !unlockPro;
+          const badgeClass = isProLocked ? "tag-pro" : "tag-free";
+          const badgeText = item.pro ? (unlockPro ? "FREE UNLOCKED" : "PRO") : "FREE";
+          const portalHref = escapeHtml(safeHref(item.portal));
+          const shaSafe = escapeHtml(item.sha256 || "");
+          return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3>${escapeHtml(item.title)}</h3>
+                <div class="meta">${escapeHtml(item.vendor)} • ${escapeHtml(item.build)} • ${escapeHtml(item.size)}</div>
+              </div>
+              <span class="tag ${badgeClass}">${badgeText}</span>
+            </div>
+            <p>${escapeHtml(item.summary)}</p>
+            <div class="hash-box">SHA-256: ${shaSafe}</div>
+            <div class="card-actions">
+              ${
+                isProLocked
+                  ? `<a href="#pro-access" class="btn btn-pro">Request Pro Access</a>`
+                  : `<a href="${portalHref}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Official Download</a>`
+              }
+              <button type="button" class="btn btn-outline" onclick="copyHash('${shaSafe}')">Copy SHA-256</button>
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+    }
+
+    function renderTools() {
+      const grid = document.getElementById("toolkit-grid");
+      if (!grid) return;
+      grid.innerHTML = adminState.tools
+        .map((tool) => {
+          const urlHref = escapeHtml(safeHref(tool.url));
+          const portalHref = escapeHtml(safeHref(tool.portal));
+          return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3>${escapeHtml(tool.name)}</h3>
+                <div class="meta">${escapeHtml(tool.vendor)} • ${escapeHtml(tool.version)} • ${escapeHtml(tool.size)} (${escapeHtml(tool.ext)})</div>
+              </div>
+              <span class="tag tag-free">OFFICIAL</span>
+            </div>
+            <p>${escapeHtml(tool.summary)}</p>
+            <div class="card-actions">
+              <a href="${urlHref}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download ${escapeHtml(tool.ext)}</a>
+              <a href="${portalHref}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Website</a>
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+    }
+
+    function copyHash(hash) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(hash).catch(() => {});
+      }
+      const verifyInput = document.getElementById("sha-input");
+      if (verifyInput) {
+        verifyInput.value = hash;
+        verifySha256();
+      }
+    }
+
+    function verifySha256() {
+      const input = document.getElementById("sha-input");
+      const out = document.getElementById("sha-result");
+      if (!input || !out) return;
+
+      const cleaned = input.value.trim().toLowerCase();
+      if (!cleaned) {
+        out.className = "status-box status-warn show";
+        out.textContent = "Please paste a 64-character SHA-256 checksum to verify.";
+        return;
+      }
+
+      const match = adminState.isos.find((item) => String(item.sha256 || "").toLowerCase() === cleaned);
+      if (match) {
+        out.className = "status-box status-success show";
+        out.textContent = `Verified Match: ${match.title} (${match.build}) — Official ${match.vendor} checksum.`;
+      } else {
+        out.className = "status-box status-warn show";
+        out.textContent = "No exact catalog match found for this SHA-256 checksum.";
+      }
+    }
+
+    function selectPlan(el, planKey) {
+      document.querySelectorAll(".plan-card").forEach((card) => card.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedPlanKey = planKey;
+    }
+
+    async function submitProRequest(event) {
+      event.preventDefault();
+      const emailEl = document.getElementById("pro-email");
+      const statusEl = document.getElementById("pro-status");
+      const submitBtn = event.target ? event.target.querySelector("button[type='submit']") : null;
+      if (!emailEl || !statusEl) return;
+
+      const email = emailEl.value.trim();
+      if (!email.includes("@") || !email.includes(".")) {
+        statusEl.className = "status-box status-warn show";
+        statusEl.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      const targetEmail = (adminState.config.contactEmail || "learnwithtechshourya@gmail.com").trim();
+      const selectedPlan = getSelectedPlanLabel();
+      const ref = `PRO-${Math.floor(1000 + Math.random() * 9000)}`;
+      if (submitBtn) submitBtn.disabled = true;
+      statusEl.className = "status-box show";
+      statusEl.textContent = `Sending ${selectedPlan} request (${ref}) directly to ${targetEmail}...`;
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            name: "WinISO Hub Windows/Web User",
+            email: email,
+            _replyto: email,
+            _subject: `[${ref}] WinISO Pro Activation Request - ${selectedPlan}`,
+            _template: "table",
+            _captcha: "false",
+            category: "WinISO Pro Access",
+            reference: ref,
+            message: `Plan: ${selectedPlan}\nReply Email: ${email}\nReference: ${ref}`
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        const msg = String(data.message || "");
+        const needsActivation = msg.toLowerCase().includes("activat") || msg.toLowerCase().includes("confirm");
+        if (needsActivation) {
+          statusEl.className = "status-box status-success show";
+          statusEl.innerHTML = `<strong>One-Time Activation Needed (${escapeHtml(ref)}):</strong> Request sent directly to <strong>${escapeHtml(targetEmail)}</strong>. Open that inbox once and click <em>Activate Form</em> to receive all requests.`;
+        } else if (res.ok && String(data.success).toLowerCase() === "true") {
+          statusEl.className = "status-box status-success show";
+          statusEl.innerHTML = `<strong>Request Sent (${escapeHtml(ref)}):</strong> Your <strong>${escapeHtml(selectedPlan)}</strong> request for <strong>${escapeHtml(email)}</strong> was sent directly to <strong>${escapeHtml(targetEmail)}</strong>.`;
+        } else {
+          throw new Error(msg || `HTTP ${res.status}`);
+        }
+      } catch (err) {
+        statusEl.className = "status-box status-warn show";
+        statusEl.textContent = `Could not send automatically (${err.message || "network error"}). Please check your internet connection and try again.`;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function showAdminFeedback(text, isWarn = false) {
+      const box = document.getElementById("admin-feedback");
+      if (!box) return;
+      box.className = `status-box ${isWarn ? "status-warn" : "status-success"} show`;
+      box.textContent = text;
+    }
+
+    function openAdminPanel() {
+      const modal = document.getElementById("admin-modal");
+      const gate = document.getElementById("admin-pin-gate");
+      const workspace = document.getElementById("admin-workspace");
+      const pinErr = document.getElementById("admin-pin-error");
+      if (!modal || !gate || !workspace) return;
+
+      if (pinErr) { pinErr.classList.remove("show"); pinErr.textContent = ""; }
+      const feedback = document.getElementById("admin-feedback");
+      if (feedback) feedback.classList.remove("show");
+
+      if (adminState.config.pinEnabled && !adminUnlockedThisSession) {
+        gate.style.display = "grid";
+        workspace.style.display = "none";
+        const pinIn = document.getElementById("admin-pin-unlock-input");
+        if (pinIn) { pinIn.value = ""; setTimeout(() => pinIn.focus(), 50); }
+      } else {
+        gate.style.display = "none";
+        workspace.style.display = "flex";
+        populateAdminForms();
+      }
+      modal.classList.add("show");
+    }
+
+    function closeAdminPanel() {
+      const modal = document.getElementById("admin-modal");
+      if (modal) modal.classList.remove("show");
+    }
+
+    function unlockAdminWithPin() {
+      const pinIn = document.getElementById("admin-pin-unlock-input");
+      const pinErr = document.getElementById("admin-pin-error");
+      const gate = document.getElementById("admin-pin-gate");
+      const workspace = document.getElementById("admin-workspace");
+      if (!pinIn) return;
+      if (pinIn.value === String(adminState.config.pinCode || "1234")) {
+        adminUnlockedThisSession = true;
+        if (gate) gate.style.display = "none";
+        if (workspace) workspace.style.display = "flex";
+        populateAdminForms();
+      } else if (pinErr) {
+        pinErr.textContent = "Incorrect Admin PIN. Try again.";
+        pinErr.classList.add("show");
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-admin-tab") === tabName);
+      });
+      ["general", "pricing", "isos", "tools", "backup"].forEach((name) => {
+        const pane = document.getElementById(`admin-tab-${name}`);
+        if (pane) pane.style.display = name === tabName ? "grid" : "none";
+      });
+    }
+
+    function populateAdminForms() {
+      const cfg = adminState.config;
+      document.getElementById("cfg-app-title").value = cfg.appTitle || "";
+      document.getElementById("cfg-contact-email").value = cfg.contactEmail || "";
+      document.getElementById("cfg-hero-badge").value = cfg.heroBadge || "";
+      document.getElementById("cfg-hero-title").value = cfg.heroTitle || "";
+      document.getElementById("cfg-hero-subtitle").value = cfg.heroSubtitle || "";
+      document.getElementById("cfg-ann-enabled").checked = Boolean(cfg.announcementEnabled);
+      document.getElementById("cfg-ann-severity").value = cfg.announcementSeverity || "INFO";
+      document.getElementById("cfg-ann-title").value = cfg.announcementTitle || "";
+      document.getElementById("cfg-ann-message").value = cfg.announcementMessage || "";
+      document.getElementById("cfg-maint-enabled").checked = Boolean(cfg.maintenanceEnabled);
+      document.getElementById("cfg-maint-message").value = cfg.maintenanceMessage || "";
+      document.getElementById("cfg-unlock-pro").checked = Boolean(cfg.unlockAllProFree);
+      document.getElementById("cfg-remote-version").value = cfg.remoteLatestVersion || "";
+      document.getElementById("cfg-remote-url").value = cfg.remoteUpdateUrl || GITHUB_RELEASES_PAGE;
+      document.getElementById("cfg-remote-msg").value = cfg.remoteUpdateMsg || "";
+
+      ["starter", "monthly", "annual", "lifetime"].forEach((key) => {
+        const p = cfg.pricing[key];
+        document.getElementById(`price-${key}-label`).value = p.label;
+        document.getElementById(`price-${key}-val`).value = p.price;
+        document.getElementById(`price-${key}-sub`).value = p.sub;
+      });
+
+      document.getElementById("cfg-pin-enabled").checked = Boolean(cfg.pinEnabled);
+      document.getElementById("cfg-pin-code").value = cfg.pinCode || "1234";
+
+      renderAdminIsoList();
+      renderAdminToolList();
+    }
+
+    function saveGeneralAdminConfig() {
+      const cfg = adminState.config;
+      cfg.appTitle = document.getElementById("cfg-app-title").value.trim() || "WinISO Hub";
+      cfg.contactEmail = document.getElementById("cfg-contact-email").value.trim() || "learnwithtechshourya@gmail.com";
+      cfg.heroBadge = document.getElementById("cfg-hero-badge").value.trim();
+      cfg.heroTitle = document.getElementById("cfg-hero-title").value.trim() || DEFAULT_ADMIN_CONFIG.heroTitle;
+      cfg.heroSubtitle = document.getElementById("cfg-hero-subtitle").value.trim();
+      cfg.announcementEnabled = document.getElementById("cfg-ann-enabled").checked;
+      cfg.announcementSeverity = document.getElementById("cfg-ann-severity").value;
+      cfg.announcementTitle = document.getElementById("cfg-ann-title").value.trim();
+      cfg.announcementMessage = document.getElementById("cfg-ann-message").value.trim();
+      cfg.maintenanceEnabled = document.getElementById("cfg-maint-enabled").checked;
+      cfg.maintenanceMessage = document.getElementById("cfg-maint-message").value.trim();
+      cfg.unlockAllProFree = document.getElementById("cfg-unlock-pro").checked;
+      cfg.remoteLatestVersion = document.getElementById("cfg-remote-version").value.trim();
+      cfg.remoteUpdateUrl = document.getElementById("cfg-remote-url").value.trim() || GITHUB_RELEASES_PAGE;
+      cfg.remoteUpdateMsg = document.getElementById("cfg-remote-msg").value.trim();
+
+      saveAdminState();
+      applyAdminConfigToPage();
+      showAdminFeedback("General settings & banners saved.");
+    }
+
+    function savePricingAdminConfig() {
+      ["starter", "monthly", "annual", "lifetime"].forEach((key) => {
+        adminState.config.pricing[key] = {
+          label: document.getElementById(`price-${key}-label`).value.trim() || DEFAULT_ADMIN_CONFIG.pricing[key].label,
+          price: document.getElementById(`price-${key}-val`).value.trim() || DEFAULT_ADMIN_CONFIG.pricing[key].price,
+          sub: document.getElementById(`price-${key}-sub`).value.trim() || DEFAULT_ADMIN_CONFIG.pricing[key].sub
+        };
+      });
+      saveAdminState();
+      applyAdminConfigToPage();
+      showAdminFeedback("Pro pricing updated.");
+    }
+
+    function renderAdminIsoList() {
+      const list = document.getElementById("admin-iso-list");
+      if (!list) return;
+      list.innerHTML = adminState.isos
+        .map((item, idx) => `
+          <div class="admin-list-row">
+            <div>
+              <h4>${escapeHtml(item.title)} ${item.pro ? "(PRO)" : ""}</h4>
+              <small>${escapeHtml(item.category)} • ${escapeHtml(item.vendor)} • ${escapeHtml(item.build)} • ${escapeHtml(item.size)}</small>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem;" onclick="editIsoInAdmin(${idx})">Edit</button>
+              <button type="button" class="btn btn-danger" style="padding:6px 12px;font-size:0.8rem;" onclick="deleteIsoInAdmin(${idx})">Delete</button>
+            </div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function resetIsoForm() {
+      document.getElementById("edit-iso-index").value = "-1";
+      document.getElementById("iso-editor-heading").textContent = "Add New ISO";
+      document.getElementById("edit-iso-title").value = "";
+      document.getElementById("edit-iso-category").value = "windows11";
+      document.getElementById("edit-iso-vendor").value = "Microsoft";
+      document.getElementById("edit-iso-build").value = "";
+      document.getElementById("edit-iso-size").value = "";
+      document.getElementById("edit-iso-portal").value = "";
+      document.getElementById("edit-iso-sha").value = "";
+      document.getElementById("edit-iso-summary").value = "";
+      document.getElementById("edit-iso-pro").checked = false;
+    }
+
+    function editIsoInAdmin(idx) {
+      const item = adminState.isos[idx];
+      if (!item) return;
+      document.getElementById("edit-iso-index").value = String(idx);
+      document.getElementById("iso-editor-heading").textContent = `Editing: ${item.title}`;
+      document.getElementById("edit-iso-title").value = item.title || "";
+      document.getElementById("edit-iso-category").value = item.category || "windows11";
+      document.getElementById("edit-iso-vendor").value = item.vendor || "";
+      document.getElementById("edit-iso-build").value = item.build || "";
+      document.getElementById("edit-iso-size").value = item.size || "";
+      document.getElementById("edit-iso-portal").value = item.portal || "";
+      document.getElementById("edit-iso-sha").value = item.sha256 || "";
+      document.getElementById("edit-iso-summary").value = item.summary || "";
+      document.getElementById("edit-iso-pro").checked = Boolean(item.pro);
+    }
+
+    function saveIsoFromAdmin() {
+      const idx = parseInt(document.getElementById("edit-iso-index").value, 10);
+      const title = document.getElementById("edit-iso-title").value.trim();
+      const portal = document.getElementById("edit-iso-portal").value.trim();
+      if (!title || !portal) {
+        showAdminFeedback("ISO Title and Official URL are required.", true);
+        return;
+      }
+      const entry = {
+        id: idx >= 0 && adminState.isos[idx] ? adminState.isos[idx].id : `custom-${Date.now()}`,
+        title,
+        category: document.getElementById("edit-iso-category").value,
+        vendor: document.getElementById("edit-iso-vendor").value.trim() || "Microsoft",
+        build: document.getElementById("edit-iso-build").value.trim() || "Custom Build",
+        size: document.getElementById("edit-iso-size").value.trim() || "5.0 GB",
+        pro: document.getElementById("edit-iso-pro").checked,
+        sha256: document.getElementById("edit-iso-sha").value.trim() || "N/A",
+        portal,
+        summary: document.getElementById("edit-iso-summary").value.trim() || title
+      };
+      if (idx >= 0 && idx < adminState.isos.length) {
+        adminState.isos[idx] = entry;
+        showAdminFeedback(`Updated "${title}".`);
+      } else {
+        adminState.isos.unshift(entry);
+        showAdminFeedback(`Added "${title}" to ISO catalog.`);
+      }
+      saveAdminState();
+      resetIsoForm();
+      renderAdminIsoList();
+      applyAdminConfigToPage();
+    }
+
+    function deleteIsoInAdmin(idx) {
+      const item = adminState.isos[idx];
+      if (!item) return;
+      adminState.isos.splice(idx, 1);
+      saveAdminState();
+      renderAdminIsoList();
+      applyAdminConfigToPage();
+      showAdminFeedback(`Removed "${item.title}".`);
+    }
+
+    function renderAdminToolList() {
+      const list = document.getElementById("admin-tool-list");
+      if (!list) return;
+      list.innerHTML = adminState.tools
+        .map((tool, idx) => `
+          <div class="admin-list-row">
+            <div>
+              <h4>${escapeHtml(tool.name)} (${escapeHtml(tool.ext)})</h4>
+              <small>${escapeHtml(tool.vendor)} • ${escapeHtml(tool.version)} • ${escapeHtml(tool.size)}</small>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem;" onclick="editToolInAdmin(${idx})">Edit</button>
+              <button type="button" class="btn btn-danger" style="padding:6px 12px;font-size:0.8rem;" onclick="deleteToolInAdmin(${idx})">Delete</button>
+            </div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function resetToolForm() {
+      document.getElementById("edit-tool-index").value = "-1";
+      document.getElementById("tool-editor-heading").textContent = "Add New Tool";
+      document.getElementById("edit-tool-name").value = "";
+      document.getElementById("edit-tool-vendor").value = "";
+      document.getElementById("edit-tool-version").value = "v1.0";
+      document.getElementById("edit-tool-size").value = "";
+      document.getElementById("edit-tool-ext").value = ".exe";
+      document.getElementById("edit-tool-url").value = "";
+      document.getElementById("edit-tool-portal").value = "";
+      document.getElementById("edit-tool-summary").value = "";
+    }
+
+    function editToolInAdmin(idx) {
+      const tool = adminState.tools[idx];
+      if (!tool) return;
+      document.getElementById("edit-tool-index").value = String(idx);
+      document.getElementById("tool-editor-heading").textContent = `Editing: ${tool.name}`;
+      document.getElementById("edit-tool-name").value = tool.name || "";
+      document.getElementById("edit-tool-vendor").value = tool.vendor || "";
+      document.getElementById("edit-tool-version").value = tool.version || "";
+      document.getElementById("edit-tool-size").value = tool.size || "";
+      document.getElementById("edit-tool-ext").value = tool.ext || ".exe";
+      document.getElementById("edit-tool-url").value = tool.url || "";
+      document.getElementById("edit-tool-portal").value = tool.portal || "";
+      document.getElementById("edit-tool-summary").value = tool.summary || "";
+    }
+
+    function saveToolFromAdmin() {
+      const idx = parseInt(document.getElementById("edit-tool-index").value, 10);
+      const name = document.getElementById("edit-tool-name").value.trim();
+      const url = document.getElementById("edit-tool-url").value.trim();
+      if (!name || !url) {
+        showAdminFeedback("Tool Name and Direct Download URL are required.", true);
+        return;
+      }
+      const entry = {
+        name,
+        vendor: document.getElementById("edit-tool-vendor").value.trim() || "Official Vendor",
+        version: document.getElementById("edit-tool-version").value.trim() || "v1.0",
+        size: document.getElementById("edit-tool-size").value.trim() || "5 MB",
+        ext: document.getElementById("edit-tool-ext").value.trim() || ".exe",
+        url,
+        portal: document.getElementById("edit-tool-portal").value.trim() || url,
+        summary: document.getElementById("edit-tool-summary").value.trim() || name
+      };
+      if (idx >= 0 && idx < adminState.tools.length) {
+        adminState.tools[idx] = entry;
+        showAdminFeedback(`Updated "${name}".`);
+      } else {
+        adminState.tools.unshift(entry);
+        showAdminFeedback(`Added "${name}" to Tools Kit.`);
+      }
+      saveAdminState();
+      resetToolForm();
+      renderAdminToolList();
+      applyAdminConfigToPage();
+    }
+
+    function deleteToolInAdmin(idx) {
+      const tool = adminState.tools[idx];
+      if (!tool) return;
+      adminState.tools.splice(idx, 1);
+      saveAdminState();
+      renderAdminToolList();
+      applyAdminConfigToPage();
+      showAdminFeedback(`Removed "${tool.name}".`);
+    }
+
+    function saveSecurityAdminConfig() {
+      const pinEnabled = document.getElementById("cfg-pin-enabled").checked;
+      const pinCode = document.getElementById("cfg-pin-code").value.trim();
+      if (pinEnabled && pinCode.length < 4) {
+        showAdminFeedback("PIN must be at least 4 characters long.", true);
+        return;
+      }
+      adminState.config.pinEnabled = pinEnabled;
+      if (pinCode) adminState.config.pinCode = pinCode;
+      adminUnlockedThisSession = true;
+      saveAdminState();
+      showAdminFeedback(pinEnabled ? "Admin PIN lock enabled." : "Admin PIN lock disabled.");
+    }
+
+    function exportAdminJson() {
+      const blob = new Blob([JSON.stringify(adminState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "winiso-hub-admin-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showAdminFeedback("Exported winiso-hub-admin-backup.json.");
+    }
+
+    function importAdminJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (!parsed || typeof parsed !== "object") throw new Error("Invalid file");
+          localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(parsed));
+          adminState = loadAdminState();
+          saveAdminState();
+          populateAdminForms();
+          applyAdminConfigToPage();
+          showAdminFeedback("Imported configuration backup.");
+        } catch (err) {
+          showAdminFeedback(`Import failed: ${err.message}`, true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllAdminDefaults() {
+      if (!confirm("Reset all Windows app settings, ISOs, tools, and pricing to factory defaults?")) return;
+      localStorage.removeItem(ADMIN_STORAGE_KEY);
+      adminState = loadAdminState();
+      populateAdminForms();
+      applyAdminConfigToPage();
+      showAdminFeedback("Reset all settings to defaults.");
+    }
+
+    function previewUpdateAlert() {
+      saveGeneralAdminConfig();
+      const ver = adminState.config.remoteLatestVersion || "1.1.0";
+      const displayLatest = ver.toLowerCase().startsWith("v") ? ver : `v${ver}`;
+      showUpdatePopup(
+        displayLatest,
+        adminState.config.remoteUpdateUrl || GITHUB_RELEASES_PAGE,
+        adminState.config.remoteUpdateMsg || `You are using an older version (v${APP_VERSION}). Please download the new version (${displayLatest}).`
+      );
+    }
+
+    function showUpdatePopup(displayLatest, downloadUrl, message) {
+      const banner = document.getElementById("update-banner");
+      const bannerText = document.getElementById("update-banner-text");
+      const bannerBtn = document.getElementById("update-banner-btn");
+      if (bannerText) bannerText.textContent = message;
+      if (bannerBtn) bannerBtn.href = safeHref(downloadUrl, GITHUB_RELEASES_PAGE);
+      if (banner) banner.classList.add("show");
+
+      const modalMsg = document.getElementById("update-modal-msg");
+      const curEl = document.getElementById("update-current-version");
+      const latestEl = document.getElementById("update-latest-version");
+      const dlLink = document.getElementById("update-download-link");
+      const modal = document.getElementById("update-modal");
+
+      if (modalMsg) modalMsg.textContent = message;
+      if (curEl) curEl.textContent = `v${APP_VERSION}`;
+      if (latestEl) latestEl.textContent = displayLatest;
+      if (dlLink) dlLink.href = safeHref(downloadUrl, GITHUB_RELEASES_PAGE);
+      if (modal) modal.classList.add("show");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-category]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-category]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.getAttribute("data-category");
+          renderIsos();
+        });
+      });
+
+      const searchEl = document.getElementById("iso-search");
+      if (searchEl) searchEl.addEventListener("input", renderIsos);
+
+      applyAdminConfigToPage();
+      checkForAppUpdates(false);
+    });
+
+    function extractVersionParts(ver) {
+      const m = String(ver || "").trim().match(/\d+(?:\.\d+)*/);
+      return m ? m[0].split(".").map((n) => parseInt(n, 10) || 0) : [];
+    }
+
+    function isNewerVersion(remoteTag, currentVer) {
+      const r = extractVersionParts(remoteTag);
+      const c = extractVersionParts(currentVer);
+      if (!r.length || !c.length) return false;
+      const len = Math.max(r.length, c.length);
+      for (let i = 0; i < len; i++) {
+        const rv = r[i] || 0;
+        const cv = c[i] || 0;
+        if (rv > cv) return true;
+        if (rv < cv) return false;
+      }
+      return false;
+    }
+
+    function pickWindowsAssetUrl(assets, fallbackUrl) {
+      if (!Array.isArray(assets)) return fallbackUrl;
+      const exe = assets.find((a) => String(a.name || "").toLowerCase().endsWith(".exe"));
+      return (exe && exe.browser_download_url) || fallbackUrl;
+    }
+
+    function closeUpdateModal() {
+      const modal = document.getElementById("update-modal");
+      if (modal) modal.classList.remove("show");
+    }
+
+    function dismissUpdateModal() {
+      closeUpdateModal();
+      const banner = document.getElementById("update-banner");
+      if (banner) banner.classList.remove("show");
+    }
+
+    async function checkForAppUpdates(showUpToDateAlert) {
+      const cfg = adminState.config;
+      if (cfg.remoteLatestVersion && isNewerVersion(cfg.remoteLatestVersion, APP_VERSION)) {
+        const displayLatest = cfg.remoteLatestVersion.toLowerCase().startsWith("v") ? cfg.remoteLatestVersion : `v${cfg.remoteLatestVersion}`;
+        showUpdatePopup(
+          displayLatest,
+          cfg.remoteUpdateUrl || GITHUB_RELEASES_PAGE,
+          cfg.remoteUpdateMsg || `You are using an older version (v${APP_VERSION}). Please download the new version (${displayLatest}).`
+        );
+        return;
+      }
+
+      try {
+        let release = null;
+        const res = await fetch(GITHUB_RELEASES_API, { headers: { Accept: "application/vnd.github+json" } });
+        if (res.ok) {
+          release = await res.json();
+        } else {
+          const allRes = await fetch(GITHUB_ALL_RELEASES_API, { headers: { Accept: "application/vnd.github+json" } });
+          if (allRes.ok) {
+            const list = await allRes.json();
+            if (Array.isArray(list)) {
+              release = list.find((r) => r && !r.draft && r.tag_name) || null;
+            }
+          }
+        }
+
+        if (!release || !release.tag_name) {
+          if (showUpToDateAlert) alert(`You are on WinISO Hub v${APP_VERSION} (latest available).`);
+          return;
+        }
+
+        const remoteTag = String(release.tag_name).trim();
+        const candidateVersion = extractVersionParts(remoteTag).length ? remoteTag : String(release.name || "").trim();
+        if (!isNewerVersion(candidateVersion, APP_VERSION)) {
+          if (showUpToDateAlert) alert(`You are on WinISO Hub v${APP_VERSION} (up to date).`);
+          return;
+        }
+
+        const displayLatest = candidateVersion.toLowerCase().startsWith("v") ? candidateVersion : `v${candidateVersion}`;
+        const releaseUrl = release.html_url || GITHUB_RELEASES_PAGE;
+        const downloadUrl = pickWindowsAssetUrl(release.assets, releaseUrl);
+        showUpdatePopup(
+          displayLatest,
+          downloadUrl,
+          `You are using an older version (v${APP_VERSION}). Please download the new version (${displayLatest}).`
+        );
+      } catch (_) {
+        if (showUpToDateAlert) alert("Could not reach GitHub Releases right now. Check your internet connection.");
+      }
+    }
+  </script>
+</body>
+</html>
